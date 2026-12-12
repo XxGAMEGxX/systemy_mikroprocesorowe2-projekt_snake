@@ -52,6 +52,10 @@ void LCD1602_Blink_Off_Cursor_On(void);
 void LCD1602_FillRow(uint8_t row, char ch);
 uint8_t LCD1602_BF_AC(uint8_t *ptr);
 void LCD1602_Write8(uint8_t data, uint8_t rs);
-void LCD1602_LoadCustomChar(uint8_t slot, const char *pattern);
 
+void LCD1602_PrintNum(int number);
+
+
+void LCD1602_LoadCustomChar(uint8_t slot, const char *pattern);
+void LCD1602_Print_hex(uint8_t hex);
 #endif  /* LCD1602_H */

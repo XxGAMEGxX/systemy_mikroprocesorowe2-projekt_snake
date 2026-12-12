@@ -113,7 +113,7 @@ void LCD1602_PrintNum(int number) {
 	
 	size = itoa(number, str);
 	LCD1602_Print(str);
-	if (size < 5) LCD1602_Print("      ");   /* change if display bigger values*/
+	if (size < 5) LCD1602_Print("");   /* change if display bigger values*/
 }
 
 void LCD1602_Backlight(uint8_t state) {
@@ -312,7 +312,7 @@ void LCD1602_PrintPL(char *str)
 
 void LCD1602_LoadCustomChar(uint8_t slot, const char *pattern) {
 	if (slot > 7) return;
-	LCD1602_Write8(0x40, 0); // Ustaw adres w CGRAM
+	LCD1602_Write8(0x40 | (slot << 3), 0); // Ustaw adres w CGRAM
 	for (uint8_t i = 0; i < 8; i++) {
 		LCD1602_Write8(pattern[i], 1);       // Zapisz 8 wierszy (5 bitów na bajt)
 	}
@@ -325,3 +325,4 @@ void LCD1602_FillRow(uint8_t row, char ch) {
 		LCD1602_Write8(ch, 1);        // wypisz znak w kolejnych 16 komórkach
 	}
 }
+

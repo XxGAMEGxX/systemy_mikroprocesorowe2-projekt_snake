@@ -63,7 +63,7 @@ void TSI_Init (void) {
   self_calibration();
 }
 
-uint8_t TSI_ReadSlider (void) {
+int8_t TSI_ReadSlider (void) {
 
   int a = 0;
   int b = 0;
@@ -75,17 +75,17 @@ uint8_t TSI_ReadSlider (void) {
 		  a = (gu16Delta[0]*100)/(gu16Delta[0]+gu16Delta[1]);
 		  b = (gu16Delta[1]*100)/(gu16Delta[0]+gu16Delta[1]);
 			end_flag = FALSE;
-		  return (uint8_t)((100 - a + b)/2);
+		  return (int8_t)((100 - a + b)/2 -50);
 		}
 		else
 		{
 			end_flag = FALSE;
-			return 0;
+			return 0; //originally 0
 		}
 	}
 	else
 	{
-		return 0;
+		return 0; // originally 0
 	}
 }
 /**
